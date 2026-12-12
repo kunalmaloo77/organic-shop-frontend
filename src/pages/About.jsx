@@ -72,10 +72,10 @@ const About = () => {
         <img
           src="/images/banner-01.jpg"
           alt="banner"
-          className="p-8 md:p-0 w-full md:h-1/2 md:w-1/2"
+          className="p-8 md:p-0 w-full md:h-1/2 md:w-1/2 md:flex-shrink-0"
         />
       </div>
-      <div className="bg-[#001524] text-white">
+      <div className="bg-footer-blue text-white">
         <div className="grid grid-cols-1 md:grid-cols-4 max-w-[1240px] m-auto p-10">
           <div className="flex md:text-xl font-merriweather md:font-bold text-center md:text-left items-center justify-center mb-4 md:mb-0">
             <p>Numbers Speak For Themselves!</p>
@@ -142,7 +142,7 @@ const About = () => {
                 <h1 className="text-center md:text-left font-merriweather text-2xl font-semibold">
                   Certified Products
                 </h1>
-                <p className="text-[#333333] text lg:pt-4 text-center md:text-left">
+                <p className="text-[#333333] lg:pt-4 text-center md:text-left">
                   Click edit button to change this text. Lorem ipsum dolor sit
                   amet
                 </p>
@@ -233,7 +233,7 @@ const About = () => {
                   </ul>
                 </div>
                 <div className="pt-10">
-                  <div className="flex w-52 h-10 bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 items-center">
+                  <div className="flex w-52 h-10 bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 items-center">
                     <FontAwesomeIcon
                       icon={faCartShopping}
                       style={{ color: "#ffffff" }}

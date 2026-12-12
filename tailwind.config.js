@@ -8,10 +8,11 @@ module.exports = {
         "nature-green": "#8bc34a",
         "secondary-nature": "#6a9739",
         "content-background": "#f8f6f3",
+        "nature-dark": "#527229",
       },
-    },
-    fontFamily: {
-      merriweather: ["Merriweather", "serif"],
+      fontFamily: {
+        merriweather: ["Merriweather", "serif"],
+      },
     },
   },
   plugins: [],

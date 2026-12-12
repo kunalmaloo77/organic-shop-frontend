@@ -74,7 +74,7 @@ const AdminProductsList = () => {
               </p>
             </div>
             <button
-              className="bg-nature-green hover:bg-secondary-nature text-white px-4 py-2 font-medium transition-colors flex items-center gap-2 w-fit"
+              className="bg-secondary-nature hover:bg-nature-dark text-white px-4 py-2 font-medium transition-colors flex items-center gap-2 w-fit"
               onClick={() => {
                 navigate("/admin/products/create");
               }}
@@ -94,7 +94,7 @@ const AdminProductsList = () => {
               placeholder="Search by name or category..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary-nature focus:border-transparent"
             />
           </div>
         </div> */}
@@ -103,7 +103,7 @@ const AdminProductsList = () => {
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           {loading ? (
             <div className="p-8 text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-secondary-nature mx-auto"></div>
               <p className="mt-4 text-gray-600">Loading products...</p>
             </div>
           ) : (
@@ -233,7 +233,7 @@ const AdminProductsList = () => {
                           <div className="flex items-center justify-end gap-2">
                             <button
                               onClick={() => handleEdit(product)}
-                              className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                              className="p-2 text-secondary-nature hover:bg-green-50 rounded-lg transition-colors"
                               title="Edit"
                             >
                               <Edit2 className="w-4 h-4" />

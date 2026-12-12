@@ -49,6 +49,18 @@ const ProductPage = () => {
     );
   }
 
+  if (!product) {
+    return (
+      <>
+        <Header />
+        <div className="bg-content-background py-20 text-center">
+          <p className="font-merriweather text-2xl">Product not found</p>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
   const outOfStock = !(product.stock > 0);
 
   const handleChange = (e) => {
@@ -57,6 +69,7 @@ const ProductPage = () => {
 
   const handleAddToCart = (e) => {
     e.preventDefault();
+    if (!product || !product._id) return;
     if (!Number.isInteger(value) || value < 1) {
       toast.error("Enter a valid quantity");
       return;
@@ -106,6 +119,11 @@ const ProductPage = () => {
                 />
               </div>
               <div className="md:pl-10 md:w-1/2">
+                {product.sale && product.sale_price && (
+                  <span className="mb-3 inline-block rounded bg-secondary-nature px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                    On Sale
+                  </span>
+                )}
                 <h1 className="font-merriweather font-bold text-3xl mb-4">
                   {product.name}
                 </h1>
@@ -149,7 +167,7 @@ const ProductPage = () => {
                     type="submit"
                     name="add_to_cart"
                     disabled={outOfStock}
-                    className="w-64 p-2 rounded-lg bg-[#6a9739] text-white inline hover:bg-[#8bc34a] disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    className="w-64 p-2 rounded-lg bg-secondary-nature text-white inline hover:bg-nature-dark disabled:bg-gray-400 disabled:cursor-not-allowed"
                   >
                     {outOfStock ? "Out of stock" : "Add to Cart"}
                   </button>

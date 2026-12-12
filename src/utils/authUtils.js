@@ -1,4 +1,5 @@
 import instance from "./axios";
+import { setAccessToken, clearAccessToken } from "./tokenStore";
 
 export const sendRefreshToken = async () => {
   try {
@@ -10,16 +11,16 @@ export const sendRefreshToken = async () => {
 
     if (res.status === 401) {
       localStorage.removeItem("auth");
-      sessionStorage.removeItem("access_token");
+      clearAccessToken();
       return null;
     }
     const accessToken = res.data.accessToken;
-    sessionStorage.setItem("access_token", accessToken);
+    setAccessToken(accessToken);
     return accessToken;
   } catch (error) {
     console.error("Error refreshing token:", error);
     localStorage.removeItem("auth");
-    sessionStorage.removeItem("access_token");
+    clearAccessToken();
     return null;
   }
 };

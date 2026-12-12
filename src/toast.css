@@ -1,0 +1,47 @@
+/* Organic Shop toast theme (overrides react-toastify defaults) */
+:root {
+  --toastify-color-light: #ffffff;
+  --toastify-text-color-light: #333333;
+  --toastify-color-success: #6a9739;
+  --toastify-color-error: #dc2626;
+  --toastify-color-info: #001524;
+  --toastify-color-warning: #b45309;
+  --toastify-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  --toastify-toast-min-height: 56px;
+  --toastify-toast-width: 340px;
+}
+
+.Toastify__toast {
+  border-radius: 6px;
+  border-left: 4px solid var(--toastify-accent, #6a9739);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 12px;
+}
+.Toastify__toast--success { --toastify-accent: var(--toastify-color-success); }
+.Toastify__toast--error { --toastify-accent: var(--toastify-color-error); }
+.Toastify__toast--info { --toastify-accent: var(--toastify-color-info); }
+.Toastify__toast--warning { --toastify-accent: var(--toastify-color-warning); }
+
+.Toastify__toast-icon { width: 22px; margin-right: 10px; }
+.Toastify__toast--success .Toastify__toast-icon { color: var(--toastify-color-success); }
+.Toastify__toast--error .Toastify__toast-icon { color: var(--toastify-color-error); }
+
+.Toastify__close-button { color: #6b7280; opacity: 0.7; align-self: center; }
+.Toastify__close-button:hover { opacity: 1; }
+
+.Toastify__progress-bar { height: 3px; }
+.Toastify__progress-bar--success { background: var(--toastify-color-success); }
+.Toastify__progress-bar--error { background: var(--toastify-color-error); }
+
+/* Bottom-center keeps the header (cart total/icon) clear; full width on small screens */
+@media (max-width: 480px) {
+  .Toastify__toast-container--bottom-center {
+    width: calc(100vw - 2em);
+    bottom: 1em;
+    left: 1em;
+    transform: none;
+  }
+}

@@ -91,7 +91,7 @@ export const ReviewSection = ({ productName }) => {
         </div>
 
         {/* Submit Button */}
-        <button className="bg-[#6a9739] text-white px-6 py-2 rounded-md hover:bg-[#8BC34A]">
+        <button className="bg-secondary-nature text-white px-6 py-2 rounded-md hover:bg-nature-dark">
           Submit
         </button>
       </div>

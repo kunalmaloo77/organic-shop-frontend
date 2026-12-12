@@ -26,7 +26,7 @@ const Orders = () => {
       case "Processing":
         return "bg-yellow-50 text-yellow-700 border-yellow-200";
       case "Shipped":
-        return "bg-blue-50 text-blue-700 border-blue-200";
+        return "bg-blue-50 text-secondary-nature border-blue-200";
       case "Delivered":
         return "bg-green-50 text-green-700 border-green-200";
       case "Cancelled":
@@ -72,7 +72,7 @@ const Orders = () => {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-content-background py-8">
         <div className="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
             <div>
@@ -86,7 +86,7 @@ const Orders = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="border border-gray-200 rounded-lg py-2 px-4 text-sm bg-white shadow-sm focus:outline-none focus:border-blue-500 transition-all duration-200"
+                className="border border-gray-200 rounded-lg py-2 px-4 text-sm bg-white shadow-sm focus:outline-none focus:border-nature-green transition-all duration-200"
               >
                 <option value="All">All Orders</option>
                 <option value="Processing">Processing</option>
@@ -193,8 +193,8 @@ const Orders = () => {
                   <div className="p-6 border-b border-gray-100">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
-                          <Package className="text-blue-600" size={24} />
+                        <div className="w-12 h-12 bg-content-background rounded-xl flex items-center justify-center">
+                          <Package className="text-secondary-nature" size={24} />
                         </div>
                         <div>
                           <h2 className="text-xl font-semibold text-gray-900">
@@ -303,7 +303,7 @@ const Orders = () => {
                       </button>
                       {order.status !== "Delivered" &&
                         order.status !== "Cancelled" && (
-                          <button className="flex items-center gap-2 px-4 py-2 bg-nature-green border border-transparent rounded-lg text-sm font-medium text-white hover:bg-secondary-nature focus:outline-none transition-all duration-200">
+                          <button className="flex items-center gap-2 px-4 py-2 bg-nature-green border border-transparent rounded-lg text-sm font-medium text-white hover:bg-nature-dark focus:outline-none transition-all duration-200">
                             <Truck size={16} />
                             Track Order
                           </button>

@@ -226,7 +226,7 @@ const CreateProduct = () => {
                   htmlFor="price"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Price ($) <span className="text-red-500">*</span>
+                  Price (₹) <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="price"
@@ -287,7 +287,7 @@ const CreateProduct = () => {
                   id="sale"
                   name="sale"
                   type="checkbox"
-                  className="w-4 h-4 border-gray-300"
+                  className="w-4 h-4 border-gray-300 accent-secondary-nature cursor-pointer"
                   onChange={(e) => {
                     const checked = e.target.checked;
                     formik.setValues(
@@ -314,7 +314,7 @@ const CreateProduct = () => {
                   id="status"
                   name="status"
                   type="checkbox"
-                  className="w-4 h-4 border-gray-300"
+                  className="w-4 h-4 border-gray-300 accent-secondary-nature cursor-pointer"
                   onChange={(e) => {
                     const checked = e.target.checked;
                     formik.setValues(
@@ -341,7 +341,7 @@ const CreateProduct = () => {
                   htmlFor="sale_price"
                   className="ml-2 text-sm font-medium text-gray-700"
                 >
-                  Sale Price ($) <span className="text-red-500">*</span>
+                  Sale Price (₹) <span className="text-red-500">*</span>
                 </label>
                 <input
                   disabled={!formik.values.sale}
@@ -451,7 +451,7 @@ const CreateProduct = () => {
                       className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors ${
                         isGenerating
                           ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                          : "bg-nature-green text-white hover:bg-secondary-nature"
+                          : "bg-nature-green text-white hover:bg-nature-dark"
                       }`}
                     >
                       <Sparkles className="w-4 h-4" />
@@ -487,7 +487,7 @@ const CreateProduct = () => {
                 className={`px-6 py-2 font-medium transition-colors flex items-center gap-2 ${
                   isSubmitting || !formik.isValid
                     ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-nature-green text-white hover:bg-secondary-nature"
+                    : "bg-nature-green text-white hover:bg-nature-dark"
                 }`}
               >
                 <Save className="w-4 h-4" />

@@ -7,7 +7,7 @@ function CardHome() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-around m-auto max-w-[1200px] py-10 items-center px-2">
         <CardTemplate
           head="Free Shipping"
-          para="Above $5 Only"
+          para="Above ₹500 Only"
           image="/images/cargo-truck.png"
         />
         <CardTemplate

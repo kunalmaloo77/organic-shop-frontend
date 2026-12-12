@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { store } from "../app/store";
+import { setAccessToken } from "../utils/tokenStore";
 
 const SuccessfulLogin = () => {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ const SuccessfulLogin = () => {
     const userJson = params.get("user");
     if (accessToken && userJson) {
       const user = JSON.parse(decodeURIComponent(userJson));
-      sessionStorage.setItem("access_token", accessToken);
+      setAccessToken(accessToken);
       localStorage.setItem("auth", JSON.stringify(user));
       store.dispatch({ type: "auth/setUserDirectly", payload: user });
       let target = "/";

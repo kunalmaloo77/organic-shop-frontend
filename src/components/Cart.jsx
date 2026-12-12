@@ -1,3 +1,4 @@
+import { getPrice } from "../utils/price";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -16,7 +17,7 @@ const Cart = () => {
   // const totalQuantity = useSelector((state) => state.addtocart.totalQuantity);
 
   const sum = cartItems.reduce((acc, item) => {
-    return (acc += item.price * item.quantity);
+    return (acc += getPrice(item) * item.quantity);
   }, 0);
 
   function removeItem(key, quantity) {
@@ -89,7 +90,7 @@ const Cart = () => {
             onClick={() => dispatch(isVisibleAction(false))}
           >
             <Link to="/product-category/shop">
-              <button className="flex justify-center w-full text-white font-medium bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100">
+              <button className="flex justify-center w-full text-white font-medium bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200">
                 CONTINUE SHOPPING
               </button>
             </Link>
@@ -110,7 +111,7 @@ const Cart = () => {
                       <div className="m-10">
                         <h1>{item.name}</h1>
                         <p>
-                          ₹{item.price} x {item.quantity}
+                          ₹{getPrice(item)} x {item.quantity}
                         </p>
                       </div>
                     </div>
@@ -141,7 +142,7 @@ const Cart = () => {
               onClick={() => dispatch(isVisibleAction(false))}
             >
               <Link to="/cart">
-                <button className="flex w-full justify-center bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 text-white font-medium">
+                <button className="flex w-full justify-center bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 text-white font-medium">
                   VIEW CART
                 </button>
               </Link>
@@ -151,7 +152,7 @@ const Cart = () => {
               onClick={() => dispatch(isVisibleAction(false))}
             >
               <Link to="/checkout">
-                <button className="flex w-full justify-center bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 text-white font-medium">
+                <button className="flex w-full justify-center bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 text-white font-medium">
                   CHECKOUT
                 </button>
               </Link>

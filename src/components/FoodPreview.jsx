@@ -20,10 +20,10 @@ const FoodPreview = () => {
       </div>
       <div className="bg-black w-full">
         <div className="h-40 m-auto flex flex-col md:flex-row justify-center md:justify-around items-center">
-          <p className="text-white font-semibold text-2xl md:text-3xl lg:text-4xl font-serif md:pl-10">
+          <p className="text-white font-semibold text-2xl md:text-3xl lg:text-4xl font-merriweather md:pl-10">
             Get 25% Off On Your First Purchase!
           </p>
-          <div className="flex mt-4 md:mt-0 w-40 h-10 bg-[#6a9739] mx-10 py-3 px-6 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 items-center">
+          <div className="flex mt-4 md:mt-0 w-40 h-10 bg-secondary-nature mx-10 py-3 px-6 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 items-center">
             <FontAwesomeIcon
               icon={faCartShopping}
               style={{ color: "#ffffff" }}
@@ -44,7 +44,7 @@ const FoodPreview = () => {
       </div>
 
       <div className="flex justify-center text-center">
-        <p className="text-2xl p-10 font-serif font-semibold">
+        <p className="text-2xl p-10 font-merriweather font-semibold">
           Try It For Free. No Registration Needed.
         </p>
       </div>

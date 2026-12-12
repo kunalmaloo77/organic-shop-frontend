@@ -1,3 +1,4 @@
+import { getPrice } from "../utils/price";
 import React from "react";
 import Header from "../components/Header/Header";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,7 +27,7 @@ const CartPage = () => {
   }
   let sum = 0;
   cartItems.map((item) => {
-    return (sum += item.price * item.quantity);
+    return (sum += getPrice(item) * item.quantity);
   });
   return (
     <div>
@@ -99,7 +100,7 @@ const CartPage = () => {
                                 <p className="md:hidden font-semibold">
                                   Price:
                                 </p>
-                                <p>₹{item.price}</p>
+                                <p>₹{getPrice(item)}</p>
                               </div>
                             </td>
                             <td className="border-b border-slate-300">
@@ -127,7 +128,7 @@ const CartPage = () => {
                                 <p className="md:hidden font-semibold">
                                   Subtotal:
                                 </p>
-                                ₹{item.price * item.quantity}.00
+                                ₹{getPrice(item) * item.quantity}.00
                               </div>
                             </td>
                           </tr>
@@ -145,7 +146,7 @@ const CartPage = () => {
                 </div>
                 <div className="mt-4">
                   <Link to="/product-category/shop">
-                    <button className="flex mb-20 justify-center bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 text-white font-medium">
+                    <button className="flex mb-20 justify-center bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 text-white font-medium">
                       RETURN TO SHOP
                     </button>
                   </Link>
@@ -185,7 +186,7 @@ const CartPage = () => {
                 </div>
                 <div className="p-4 mt-6">
                   <Link to="/checkout">
-                    <button className="flex w-full justify-center bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 text-white font-medium">
+                    <button className="flex w-full justify-center bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 text-white font-medium">
                       PROCEED TO CKECKOUT
                     </button>
                   </Link>

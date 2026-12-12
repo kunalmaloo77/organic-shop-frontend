@@ -1,3 +1,4 @@
+import { getPrice } from "../utils/price";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -6,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCaretUp } from "@fortawesome/free-solid-svg-icons";
 import Footer from "../components/Footer";
 import Header from "../components/Header/Header";
-import FormCheckout from "../components/FormCheckout";
+import AddressBook from "../components/AddressBook";
 import { emptyCartAction } from "../features/addtocartSlice";
 import instance from "../utils/axios";
 
@@ -14,24 +15,14 @@ const Checkout = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [selectedOption, setSelectedOption] = useState("online");
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    companyName: "",
-    address: "",
-    addressOptional: "",
-    pincode: "",
-    city: "",
-    state: "",
-    phone: "",
-    email: "",
-  });
+  const [selectedAddress, setSelectedAddress] = useState(null);
   const [formErrors, setFormErrors] = useState({});
+  const { user } = useSelector((state) => state.auth);
   const cartItems = useSelector((state) => state.addtocart.items);
 
   // Calculate total
   let sum = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) => total + getPrice(item) * item.quantity,
     0
   );
 
@@ -39,38 +30,9 @@ const Checkout = () => {
     setSelectedOption(event.target.value);
   };
 
-  // Form validation
   const validateForm = () => {
     const errors = {};
-    const requiredFields = [
-      "firstName",
-      "lastName",
-      "address",
-      "pincode",
-      "city",
-      "state",
-      "phone",
-      "email",
-    ];
-
-    requiredFields.forEach((field) => {
-      if (!formData[field]) {
-        errors[field] = `${field
-          .replace(/([A-Z])/g, " $1")
-          .toLowerCase()} is required`;
-      }
-    });
-
-    // Email validation
-    if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = "Email is invalid";
-    }
-
-    // Phone validation
-    if (formData.phone && !/^\d{10}$/.test(formData.phone)) {
-      errors.phone = "Phone number must be 10 digits";
-    }
-
+    if (!selectedAddress) errors.address = "Select or add a delivery address";
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -88,11 +50,14 @@ const Checkout = () => {
         quantity: item.quantity,
       }));
 
+      const { _id, isDefault, ...saved } = selectedAddress;
+      const billingDetails = { ...saved, email: user?.email };
+
       const orderData = {
         currency: "INR",
         items,
         paymentMethod: selectedOption,
-        billingDetails: formData,
+        billingDetails,
       };
 
       // Create the order first, regardless of payment method
@@ -150,15 +115,13 @@ const Checkout = () => {
             <div className="flex flex-col lg:w-[60%] lg:pr-20">
               <div className="mx-6">
                 <h2 className="text-xl font-merriweather pb-4 border-b-2 font-bold">
-                  Billing details
+                  Delivery address
                 </h2>
               </div>
               <div>
-                <FormCheckout
-                  setFormData={setFormData}
-                  formData={formData}
-                  errors={formErrors}
-                />
+                <div className="mx-6 my-4">
+                  <AddressBook selectable onSelect={setSelectedAddress} />
+                </div>
               </div>
               <div className="mx-6">
                 <div className="text-xl font-merriweather pb-4 border-b-2 font-bold">
@@ -201,7 +164,7 @@ const Checkout = () => {
                     <p>
                       {item.name} x {item.quantity}
                     </p>
-                    <p>₹{item.price * item.quantity}.00</p>
+                    <p>₹{getPrice(item) * item.quantity}.00</p>
                   </div>
                 ))}
                 <div className="flex justify-between py-4 border-b-2">
@@ -275,7 +238,7 @@ const Checkout = () => {
                 <div className="p-4 mt-6">
                   <button
                     onClick={handlePlaceOrder}
-                    className="flex w-full justify-center bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 text-white font-medium"
+                    className="flex w-full justify-center bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 text-white font-medium"
                   >
                     PLACE ORDER
                   </button>

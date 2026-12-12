@@ -19,45 +19,45 @@ function Footer() {
                         </div>
                     </div>
                     <div className='mb-10 md:mb-0'>
-                        <h1 className="text-white mb-11 text-3xl font-bold">Quick Links</h1>
+                        <h2 className="text-white mb-11 text-2xl font-bold">Quick Links</h2>
                         <div className="mb-11">
                             <ul>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">About</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">Cart</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">Checkout</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">Contact</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">Home</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">My account</li>
-                                <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white">Shop</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">About</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">Cart</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">Checkout</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">Contact</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">Home</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">My account</li>
+                                <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white">Shop</li>
                             </ul>
                         </div>
                         <div>
-                            <h1 className="text-white mb-4 text-3xl font-bold">Site Links</h1>
+                            <h2 className="text-white mb-4 text-2xl font-bold">Site Links</h2>
                             <div>
                                 <ul>
-                                    <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white"><a href='/'>Privacy Policy</a></li>
-                                    <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white"><a href='/'>Shipping Details</a></li>
-                                    <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white"><a href='/'>Offers Coupons</a></li>
-                                    <li className="text-white/60 transition ease-in-out delay-75 cursor-pointer hover:text-white"><a href='/'>Terms & Conditions</a> </li>
+                                    <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white"><a href='/'>Privacy Policy</a></li>
+                                    <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white"><a href='/'>Shipping Details</a></li>
+                                    <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white"><a href='/'>Offers Coupons</a></li>
+                                    <li className="text-white/60 transition-colors duration-200 cursor-pointer hover:text-white"><a href='/'>Terms & Conditions</a> </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
                     <div>
                         <div className="mb-11">
-                            <h1 className="text-white text-3xl font-bold mb-4">Download Our Mobile App</h1>
+                            <h2 className="text-white text-2xl font-bold mb-4">Download Our Mobile App</h2>
                             <div>
                                 <p className="text-white/60">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec aliquam gravida sollicitudin. Praesent porta enim mi, non tincidunt libero interdum sit amet.</p>
                             </div>
                         </div>
                         <div>
-                            <h1 className="text-white text-3xl font-bold mb-4">Quick Links</h1>
+                            <h2 className="text-white text-2xl font-bold mb-4">Quick Links</h2>
                             <div className="mb-7">
                                 <ul>
-                                    <li className="text-nature-green transition ease-in-out delay-100 cursor-pointer hover:text-nature-green/50">Know More About Us</li>
-                                    <li className="text-nature-green transition ease-in-out delay-100 cursor-pointer hover:text-nature-green/50">Visit Store</li>
-                                    <li className="text-nature-green transition ease-in-out delay-100 cursor-pointer hover:text-nature-green/50">Let's Connect</li>
-                                    <li className="text-nature-green transition ease-in-out delay-100 cursor-pointer hover:text-nature-green/50">Locate Stores</li>
+                                    <li className="text-nature-green transition-colors duration-200 cursor-pointer hover:text-nature-green/50">Know More About Us</li>
+                                    <li className="text-nature-green transition-colors duration-200 cursor-pointer hover:text-nature-green/50">Visit Store</li>
+                                    <li className="text-nature-green transition-colors duration-200 cursor-pointer hover:text-nature-green/50">Let's Connect</li>
+                                    <li className="text-nature-green transition-colors duration-200 cursor-pointer hover:text-nature-green/50">Locate Stores</li>
                                 </ul>
                             </div>
                             <div>
@@ -87,7 +87,7 @@ function Footer() {
                             <p className="text-white/60">Copyright © 2023 | Organic Store</p>
                         </div>
                         <span className="text-white/20">|</span>
-                        <Link to={adminLink} className="text-white/30 text-sm transition ease-in-out delay-75 hover:text-white">Admin</Link>
+                        <Link to={adminLink} className="text-white/30 text-sm transition-colors duration-200 hover:text-white">Admin</Link>
                     </div>
                 </div>
             </footer>

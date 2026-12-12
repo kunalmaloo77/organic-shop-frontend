@@ -2,6 +2,8 @@ import React, { useEffect } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import "./toast.css";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import Home from "./pages/Home";
 import Dashboard from "./pages/admin/Dashboard";
 import About from "./pages/About";
@@ -36,7 +38,20 @@ export default function App() {
       <Cart />
       <MobNav />
       <TopLoadingBar />
-      <ToastContainer autoClose={1250} position="top-right" />
+      <ToastContainer
+        autoClose={2500}
+        position="bottom-center"
+        limit={3}
+        newestOnTop
+        pauseOnFocusLoss
+        icon={({ type }) =>
+          type === "success" ? (
+            <CheckCircle2 size={22} />
+          ) : type === "error" ? (
+            <AlertCircle size={22} />
+          ) : undefined
+        }
+      />
       <ScrollToTop />
       <Routes>
         <Route element={<AdminRoutesLayout />}>

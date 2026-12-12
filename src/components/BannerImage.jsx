@@ -6,7 +6,7 @@ function BannerImage() {
   return (
     <div className="relative">
       <div className="before:content-[''] before:bg-[url('https://websitedemos.net/organic-shop-02/wp-content/uploads/sites/465/2019/06/leaves-free-img.png')] before:right-0 before:bottom-0 before:absolute before:bg-no-repeat before:bg-contain before:opacity-30">
-        <div className="bg-[#f8f6f3]">
+        <div className="bg-content-background">
           <section className="py-24 px-4 max-w-[1200px] m-auto ">
             <div className="flex flex-col-reverse md:flex-row">
               <div className="flex items-center flex-1">
@@ -40,7 +40,7 @@ function BannerImage() {
                     leo.
                   </p>
                 </div>
-                <div className="flex w-40 bg-[#6a9739] py-3 px-5 rounded-md cursor-pointer hover:bg-[#8bc34a] transition ease-linear delay-100 items-center mt-4 mb-14">
+                <div className="flex w-40 bg-secondary-nature py-3 px-5 rounded-md cursor-pointer hover:bg-nature-dark transition-colors duration-200 items-center mt-4 mb-14">
                   <FontAwesomeIcon
                     icon={faCartShopping}
                     style={{ color: "#ffffff" }}

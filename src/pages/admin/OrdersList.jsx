@@ -227,7 +227,7 @@ const OrdersList = () => {
             </div>
             <div className="bg-white rounded-lg shadow p-4">
               <p className="text-sm text-gray-500">Paid</p>
-              <p className="text-2xl font-bold text-blue-600">
+              <p className="text-2xl font-bold text-secondary-nature">
                 {ordersData.filter((o) => o.status === "paid").length}
               </p>
             </div>
@@ -251,7 +251,7 @@ const OrdersList = () => {
                       placeholder="Search by order ID, customer name, or email..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary-nature"
                     />
                   </div>
                 </div>
@@ -262,7 +262,7 @@ const OrdersList = () => {
                     <select
                       value={filterStatus}
                       onChange={(e) => setFilterStatus(e.target.value)}
-                      className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-nature"
                     >
                       <option value="all">All Status</option>
                       <option value="pending">Pending</option>
@@ -338,7 +338,7 @@ const OrdersList = () => {
                         <StatusBadge status={order.status} />
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <button className="text-blue-600 hover:text-blue-800 transition">
+                        <button className="text-secondary-nature hover:text-nature-dark transition">
                           <Eye className="w-5 h-5" />
                         </button>
                       </td>
