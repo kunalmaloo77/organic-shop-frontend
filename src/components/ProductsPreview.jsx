@@ -6,7 +6,7 @@ const ProductsPreview = ({ heading, products }) => {
   return (
     <div className="m-auto max-w-[1200px] pb-12 px-4">
       <div className="pt-32 text-center">
-        <h1 className="text-4xl font-[Merriweather] font-semibold">
+        <h1 className="text-4xl font-merriweather font-semibold">
           {heading}
         </h1>
         <img
@@ -26,6 +26,8 @@ const ProductsPreview = ({ heading, products }) => {
               title={product.title}
               name={product.name}
               price={product.price}
+              sale={product.sale}
+              sale_price={product.sale_price}
               small_image_url={product.small_image_url}
             />
           </Link>

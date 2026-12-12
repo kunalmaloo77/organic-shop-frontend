@@ -15,7 +15,7 @@ const TopLoadingBar = () => {
     }
   }, [isLoading]);
 
-  return <LoadingBar color="#8BC34A" ref={ref} />;
+  return <LoadingBar color="#8bc34a" ref={ref} />;
 };
 
 export default TopLoadingBar;

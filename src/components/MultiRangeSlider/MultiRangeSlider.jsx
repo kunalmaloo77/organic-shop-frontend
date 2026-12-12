@@ -71,7 +71,7 @@ const MultiRangeSlider = ({ min, max, onChange }) => {
 
       <div className="relative w-full lg:w-[15rem]">
         <div className="absolute h-[5px] bg-[#ced4da] w-full z-[1]" />
-        <div ref={range} className="bg-[#8bc34a] absolute h-[5px] z-[2]" />
+        <div ref={range} className="bg-nature-green absolute h-[5px] z-[2]" />
         <div className="slider__left-value absolute right-12 mt-[20px] px-3 py-1 rounded-[5px] border-[1px]">{minVal}</div>
         <div className="slider__right-value right-[-1px] absolute mt-[20px] px-3 py-1 rounded-[5px] border-[1px]">{maxVal}</div>
       </div>

@@ -56,7 +56,7 @@ const OrderDetail = () => {
   };
 
   // Function to display Razorpay checkout
-  const displayRazorpay = async () => {
+  const displayRazorpay = async (razorpayOrderId = order.razorpayOrderId) => {
     try {
       const res = await loadScript(
         "https://checkout.razorpay.com/v1/checkout.js",
@@ -67,7 +67,7 @@ const OrderDetail = () => {
         return;
       }
 
-      if (!order.razorpayOrderId) {
+      if (!razorpayOrderId) {
         alert("Order not found");
         return;
       }
@@ -78,7 +78,7 @@ const OrderDetail = () => {
         currency: "INR",
         name: "Organic Store",
         description: "Order Payment",
-        order_id: order.razorpayOrderId,
+        order_id: razorpayOrderId,
         handler: async function (response) {
           const verificationRes = await instance.post("/orders/verify-order", {
             razorpay_payment_id: response.razorpay_payment_id,
@@ -119,12 +119,24 @@ const OrderDetail = () => {
     }
   };
 
+  // Cash-on-delivery orders can be paid online any time before delivery
+  const payCodOnline = async () => {
+    try {
+      const { data } = await instance.post(`/orders/${order._id}/pay-online`);
+      await displayRazorpay(data.data.razorpayOrderId);
+    } catch (error) {
+      alert(
+        error.response?.data?.message ?? "Could not start payment. Please try again.",
+      );
+    }
+  };
+
   if (loading) {
     return (
       <div>
         <Header />
         <div className="min-h-screen flex justify-center items-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#6a9739]"></div>
+          <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-secondary-nature"></div>
         </div>
         <Footer />
       </div>
@@ -137,7 +149,7 @@ const OrderDetail = () => {
         <Header />
         <div className="min-h-[calc(100vh-5rem)] flex flex-col justify-center items-center">
           <h2 className="text-2xl font-merriweather">Order not found</h2>
-          <Link to="/" className="mt-4 text-[#6a9739] hover:underline">
+          <Link to="/" className="mt-4 text-secondary-nature hover:underline">
             Return to Home
           </Link>
         </div>
@@ -173,7 +185,9 @@ const OrderDetail = () => {
               <p className="font-bold">
                 {order.paymentMethod === "online"
                   ? "Online Payment"
-                  : "Cash on Delivery"}
+                  : order.status === "PAYMENT_SUCCESS"
+                    ? "Cash on Delivery (paid online)"
+                    : "Cash on Delivery"}
               </p>
             </div>
             <div className="border p-4">
@@ -182,7 +196,7 @@ const OrderDetail = () => {
             </div>
             {(order.status === "CREATED" || order.status === "PENDING") && (
               <button
-                className="bg-red-600 py-3 px-6 rounded-md text-white font-medium hover:bg-red-700 transition ease-linear delay-100"
+                className="bg-red-600 py-3 px-6 rounded-md text-white font-medium hover:bg-red-700 transition-colors duration-200"
                 onClick={handleCancelOrder}
               >
                 CANCEL ORDER
@@ -256,9 +270,6 @@ const OrderDetail = () => {
                   {order.billingDetails.firstName}{" "}
                   {order.billingDetails.lastName}
                 </p>
-                {order.billingDetails.companyName && (
-                  <p>{order.billingDetails.companyName}</p>
-                )}
                 <p>{order.billingDetails.address}</p>
                 {order.billingDetails.addressOptional && (
                   <p>{order.billingDetails.addressOptional}</p>
@@ -294,7 +305,7 @@ const OrderDetail = () => {
             )}
 
             {/* COD instructions */}
-            {order.paymentMethod === "cash" && order.status === "pending" && (
+            {order.paymentMethod === "cash" && order.status === "PAYMENT_PENDING" && (
               <div>
                 <h3 className="text-xl font-merriweather font-semibold mb-4">
                   Delivery Information
@@ -303,17 +314,29 @@ const OrderDetail = () => {
                   <p>Your order will be delivered within 3-5 business days.</p>
                   <p className="mt-2">
                     Please have the exact amount (₹{order.amount}.00) ready for
-                    the delivery person.
+                    the delivery person, or pay online now with the button below.
                   </p>
                 </div>
               </div>
             )}
           </div>
-          {order.paymentMethod === "online" && order.status === "CREATED" ? (
+          {order.paymentMethod === "cash" && order.status === "PAYMENT_PENDING" ? (
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                className="bg-secondary-nature py-3 px-6 rounded-md text-white font-medium hover:bg-nature-dark transition-colors duration-200"
+                onClick={payCodOnline}
+              >
+                PAY ONLINE NOW
+              </button>
+              <span className="text-sm text-gray-600">
+                Skip the cash — pay with UPI, card or netbanking before delivery.
+              </span>
+            </div>
+          ) : order.paymentMethod === "online" && order.status === "CREATED" ? (
             <div className="mt-8">
               <button
-                className="bg-[#6a9739] py-3 px-6 rounded-md text-white font-medium hover:bg-[#8bc34a] transition ease-linear delay-100"
-                onClick={displayRazorpay}
+                className="bg-secondary-nature py-3 px-6 rounded-md text-white font-medium hover:bg-nature-dark transition-colors duration-200"
+                onClick={() => displayRazorpay()}
               >
                 PAY NOW
               </button>
@@ -322,7 +345,7 @@ const OrderDetail = () => {
             <div className="mt-8">
               <Link
                 to="/product-category/shop"
-                className="bg-[#6a9739] py-3 px-6 rounded-md text-white font-medium hover:bg-[#8bc34a] transition ease-linear delay-100"
+                className="bg-secondary-nature py-3 px-6 rounded-md text-white font-medium hover:bg-nature-dark transition-colors duration-200"
               >
                 <button>CONTINUE SHOPPING</button>
               </Link>

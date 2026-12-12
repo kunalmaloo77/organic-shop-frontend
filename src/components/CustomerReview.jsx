@@ -37,9 +37,9 @@ const CustomerReview = () => {
               </div>
             </div>
             <div className="flex flex-col flex-1 items-center justify-center mx-3">
-              <div className="flex flex-col justify-center items-center p-10 h-full bg-[url('https://websitedemos.net/organic-shop-02/wp-content/uploads/sites/465/2019/06/sydney-rae-668606-unsplash.jpg')] rounded-lg bg-cover bg-center bg-blend-overlay bg-[#444444] hover:bg-[#222222] transition ease-linear delay-75 shadow-lg">
+              <div className="flex flex-col justify-center items-center p-10 h-full bg-[url('https://websitedemos.net/organic-shop-02/wp-content/uploads/sites/465/2019/06/sydney-rae-668606-unsplash.jpg')] rounded-lg bg-cover bg-center bg-blend-overlay bg-[#444444] hover:bg-[#222222] transition-colors duration-200 shadow-lg">
                 <div className="flex flex-col items-center">
-                  <h2 className="text-3xl font-serif font-bold text-white text-center mb-7">
+                  <h2 className="text-3xl font-merriweather font-bold text-white text-center mb-7">
                     Deal Of The Day 15% Off On All Vegetables!
                   </h2>
                   <p className="text-white text-center mb-10">
@@ -47,7 +47,7 @@ const CustomerReview = () => {
                     ips.
                   </p>
                 </div>
-                <button className="bg-[#6a9739] py-2 px-5 rounded-md text-white transition ease-linear delay-75 hover:bg-[#8bc34a] w-40 font-medium after:content-['_➜']">
+                <button className="bg-secondary-nature py-2 px-5 rounded-md text-white transition-colors duration-200 hover:bg-nature-dark w-40 font-medium after:content-['_➜']">
                   SHOP NOW
                 </button>
               </div>

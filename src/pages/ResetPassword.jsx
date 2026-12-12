@@ -12,7 +12,6 @@ const ResetPasswordPage = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState("");
   const { token } = useParams();
-  sessionStorage.setItem("access_token", token);
 
   const validatePassword = (pwd) => {
     const checks = {
@@ -43,7 +42,7 @@ const ResetPasswordPage = () => {
     }
     try {
       setLoading(true);
-      await instance.patch("/auth/reset-password", { newPassword: password });
+      await instance.patch(`/auth/reset-password/${token}`, { newPassword: password });
       setIsSubmitted(true);
     } catch (error) {
       console.error("Error resetting password", error);
@@ -73,7 +72,7 @@ const ResetPasswordPage = () => {
             Your password has been updated successfully.
           </p>
           <Link
-            className="bg-nature-green w-full py-3 px-4 rounded-lg text-white font-medium transition-colors hover:bg-[#6a9739]"
+            className="bg-secondary-nature w-full py-3 px-4 rounded-lg text-white font-medium transition-colors hover:bg-nature-dark"
             to={"/login"}
           >
             Return to Login
@@ -197,7 +196,7 @@ const ResetPasswordPage = () => {
           <button
             type="submit"
             disabled={loading}
-            className={`bg-[#8bc34a] w-full py-3 px-4 rounded-lg text-white font-medium transition-colors hover:bg-[#6a9739] ${
+            className={`bg-secondary-nature w-full py-3 px-4 rounded-lg text-white font-medium transition-colors hover:bg-nature-dark ${
               loading ? "opacity-60 cursor-not-allowed" : ""
             }`}
           >
@@ -209,7 +208,7 @@ const ResetPasswordPage = () => {
           Remember your password?{" "}
           <Link
             to={"/login"}
-            className="font-medium hover:underline text-[#8bc34a]"
+            className="font-medium hover:underline text-nature-green"
           >
             Back to Login
           </Link>

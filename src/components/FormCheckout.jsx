@@ -68,23 +68,6 @@ const FormCheckout = ({ formData, setFormData }) => {
           </div>
           <div className="my-4 ">
             <div>
-              <label htmlFor="companyName">Company name (optional) </label>
-            </div>
-            <div>
-              <input
-                type="text"
-                id="companyName"
-                name="companyName"
-                value={formData.companyName}
-                className="p-2 mt-2 w-full"
-                onChange={(e) =>
-                  setFormData({ ...formData, companyName: e.target.value })
-                }
-              />
-            </div>
-          </div>
-          <div className="my-4 ">
-            <div>
               <div>Country/Region </div>
             </div>
             <div>
@@ -172,24 +155,6 @@ const FormCheckout = ({ formData, setFormData }) => {
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
                 }
-                className="p-2 mt-2 w-full"
-                required
-              />
-            </div>
-          </div>
-          <div className="my-4 ">
-            <div>
-              <label htmlFor="phone">Email</label>
-            </div>
-            <div>
-              <input
-                type="email"
-                id="email"
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                name="email"
                 className="p-2 mt-2 w-full"
                 required
               />

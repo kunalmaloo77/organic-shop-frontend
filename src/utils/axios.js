@@ -1,14 +1,32 @@
 import axios from "axios";
 import backendUrl from "../config";
+import { getAccessToken, setAccessToken, clearAccessToken } from "./tokenStore";
 
 const instance = axios.create({
   baseURL: backendUrl,
 });
 
+let refreshPromise = null;
+const refreshAccessToken = () => {
+  if (!refreshPromise) {
+    refreshPromise = axios
+      .post(`${backendUrl}/auth/refresh-token`, {}, { withCredentials: true })
+      .then((res) => {
+        const token = res.data?.data?.accessToken;
+        setAccessToken(token);
+        return token;
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+  return refreshPromise;
+};
+
 // Request interceptor (attach access token if present)
 instance.interceptors.request.use(
   (config) => {
-    const accessToken = sessionStorage.getItem("access_token");
+    const accessToken = getAccessToken();
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
     }
@@ -32,25 +50,18 @@ instance.interceptors.response.use(
     ) {
       originalRequest._retry = true;
       try {
-        const {
-          data: {
-            data: { accessToken },
-          },
-        } = await axios.post(
-          `${backendUrl}/auth/refresh-token`,
-          {},
-          { withCredentials: true }
-        );
+        // all concurrent 401s share one refresh call; a second call with the
+        // same cookie would look like token reuse and revoke every session
+        const accessToken = await refreshAccessToken();
 
         if (accessToken) {
           originalRequest.headers.Authorization = `Bearer ${accessToken}`;
-          sessionStorage.setItem("access_token", accessToken);
         }
         return instance(originalRequest);
       } catch (refreshError) {
         console.warn("Refresh token expired. Logging out...");
         localStorage.removeItem("auth");
-        sessionStorage.removeItem("access_token");
+        clearAccessToken();
         window.location.href = "/login";
         return Promise.reject(refreshError);
       }

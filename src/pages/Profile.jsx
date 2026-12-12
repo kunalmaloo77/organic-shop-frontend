@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Bell,
 } from "lucide-react";
+import { useState } from "react";
+import AddressBook from "../components/AddressBook";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer";
@@ -18,6 +20,7 @@ const ProfilePage = () => {
   const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
+  const [showPersonal, setShowPersonal] = useState(false);
 
   function formatDate(dateString) {
     const date = new Date(dateString);
@@ -36,18 +39,18 @@ const ProfilePage = () => {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 p-4 md:p-8">
+      <div className="min-h-screen bg-content-background p-4 md:p-8">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl font-bold mb-8 text-gray-800">My Profile</h1>
+          <h1 className="text-3xl font-merriweather font-semibold mb-8 text-gray-800">My Profile</h1>
 
           {/* Profile Header */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-8 p-6 md:p-8">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+              <div className="w-20 h-20 bg-nature-green rounded-full flex items-center justify-center text-white text-2xl font-bold">
                 {user.name?.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1 text-center md:text-left">
-                <h2 className="text-2xl font-semibold text-gray-800">
+                <h2 className="text-2xl font-merriweather font-semibold text-gray-800">
                   {user.name}
                 </h2>
                 <p className="text-gray-600 text-lg">{user.email}</p>
@@ -55,7 +58,7 @@ const ProfilePage = () => {
                   Member since {formatDate(user.createdAt)}
                 </p>
               </div>
-              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-all duration-200 font-medium shadow-sm hover:shadow-md">
+              <button className="bg-secondary-nature text-white px-6 py-3 rounded-md hover:bg-nature-green transition-colors font-medium">
                 Edit Profile
               </button>
             </div>
@@ -66,10 +69,10 @@ const ProfilePage = () => {
             {/* Orders Card Button */}
             <button
               onClick={handleOrdersRedirect}
-              className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-blue-200 transition-all duration-200 group"
+              className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-nature-green transition-all duration-200 group"
             >
-              <div className="bg-blue-50 p-4 rounded-xl mr-4 group-hover:bg-blue-100 transition-colors">
-                <Package className="text-blue-600" size={24} />
+              <div className="bg-content-background p-4 rounded-xl mr-4 group-hover:bg-[#ebe8e4] transition-colors">
+                <Package className="text-secondary-nature" size={24} />
               </div>
               <div className="flex-1 text-left">
                 <h3 className="font-semibold text-gray-800">Orders</h3>
@@ -81,9 +84,9 @@ const ProfilePage = () => {
             </button>
 
             {/* Wishlist Card */}
-            <button className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-red-200 transition-all duration-200 group">
-              <div className="bg-red-50 p-4 rounded-xl mr-4 group-hover:bg-red-100 transition-colors">
-                <Heart className="text-red-600" size={24} />
+            <button className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-nature-green transition-all duration-200 group">
+              <div className="bg-content-background p-4 rounded-xl mr-4 group-hover:bg-[#ebe8e4] transition-colors">
+                <Heart className="text-secondary-nature" size={24} />
               </div>
               <div className="flex-1 text-left">
                 <h3 className="font-semibold text-gray-800">Wishlist</h3>
@@ -93,9 +96,9 @@ const ProfilePage = () => {
             </button>
 
             {/* Payment Methods Card */}
-            <button className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-green-200 transition-all duration-200 group">
-              <div className="bg-green-50 p-4 rounded-xl mr-4 group-hover:bg-green-100 transition-colors">
-                <CreditCard className="text-green-600" size={24} />
+            <button className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex items-center cursor-pointer hover:shadow-md hover:border-nature-green transition-all duration-200 group">
+              <div className="bg-content-background p-4 rounded-xl mr-4 group-hover:bg-[#ebe8e4] transition-colors">
+                <CreditCard className="text-secondary-nature" size={24} />
               </div>
               <div className="flex-1 text-left">
                 <h3 className="font-semibold text-gray-800">Payment Methods</h3>
@@ -113,7 +116,12 @@ const ProfilePage = () => {
 
             <div className="divide-y divide-gray-100">
               {/* Personal Info */}
-              <button className="w-full p-6 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition-colors group">
+              <button
+                type="button"
+                onClick={() => setShowPersonal((v) => !v)}
+                aria-expanded={showPersonal}
+                className="w-full p-6 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition-colors group"
+              >
                 <div className="flex items-center">
                   <User
                     className="mr-4 text-gray-500 group-hover:text-gray-700 transition-colors"
@@ -123,8 +131,28 @@ const ProfilePage = () => {
                     Personal Information
                   </span>
                 </div>
-                <ChevronRight className="text-gray-400 group-hover:text-gray-600 transition-colors" />
+                <ChevronRight
+                  className={`text-gray-400 group-hover:text-gray-600 transition-transform duration-300 ${
+                    showPersonal ? "rotate-90" : ""
+                  }`}
+                />
               </button>
+              {showPersonal && (
+                <div className="p-6 bg-content-background">
+                  <dl className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <dt className="text-gray-500">Name</dt>
+                      <dd className="font-medium text-gray-800">{user.name}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-gray-500">Email</dt>
+                      <dd className="font-medium text-gray-800">{user.email}</dd>
+                    </div>
+                  </dl>
+                  <h4 className="mb-3 font-semibold text-gray-800">Saved addresses</h4>
+                  <AddressBook />
+                </div>
+              )}
 
               {/* Notifications */}
               <button className="w-full p-6 flex items-center justify-between hover:bg-gray-50 cursor-pointer transition-colors group">
@@ -182,10 +210,10 @@ const ProfilePage = () => {
                       <Package className="text-gray-600" size={32} />
                     </div>
                   </div>
-                  <p className="text-sm font-medium truncate text-gray-800 group-hover:text-blue-600 transition-colors">
+                  <p className="text-sm font-medium truncate text-gray-800 group-hover:text-secondary-nature transition-colors">
                     Product Name {item}
                   </p>
-                  <p className="text-sm text-blue-600 font-semibold">$29.99</p>
+                  <p className="text-sm text-secondary-nature font-semibold">₹29.99</p>
                 </div>
               ))}
             </div>

@@ -42,7 +42,7 @@ const ProductsContainer = ({ heading, desc, hasActiveFilters }) => {
       {/* Breadcrumb Navigation */}
       <div className="mb-6 lg:mb-10">
         <div className="text-sm lg:text-base text-gray-600">
-          <Link to="/" className="hover:text-[#8BC34A] transition-colors">
+          <Link to="/" className="hover:text-nature-green transition-colors">
             Home
           </Link>
           <span className="mx-1 lg:mx-2">/</span>
@@ -53,7 +53,7 @@ const ProductsContainer = ({ heading, desc, hasActiveFilters }) => {
       {/* Page Title */}
       {hasActiveFilters && isNotNullOrEmptyArray(products) ? (
         <div className="mb-6 lg:mb-10">
-          <h3 className="text-2xl sm:text-3xl lg:text-5xl text-[#8BC34A] font-merriweather font-bold leading-tight">
+          <h3 className="text-2xl sm:text-3xl lg:text-5xl text-nature-green font-merriweather font-bold leading-tight">
             Search Results:
           </h3>
           <div className="text-sm text-gray-600 mt-2">
@@ -63,7 +63,7 @@ const ProductsContainer = ({ heading, desc, hasActiveFilters }) => {
         </div>
       ) : (
         <div className="mb-6 lg:mb-10">
-          <h3 className="text-2xl sm:text-3xl lg:text-5xl text-[#8BC34A] font-merriweather font-bold leading-tight">
+          <h3 className="text-2xl sm:text-3xl lg:text-5xl text-nature-green font-merriweather font-bold leading-tight">
             {heading}
           </h3>
           {isNotNullOrEmptyArray(products) && (

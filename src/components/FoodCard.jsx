@@ -11,7 +11,7 @@ const FoodCard = (props) => {
         <h1 className="text-2xl font-semibold mb-2">{props.title}</h1>
         <p className="pb-4">{props.desc}</p>
         <div className="lg:mb-32">
-          <button className="bg-[#6a9739] py-2 px-5 rounded-md text-white transition ease-in-out delay-75 hover:bg-[#8bc34a] w-40 font-medium after:content-['_➜']">
+          <button className="bg-secondary-nature py-2 px-5 rounded-md text-white transition-colors duration-200 hover:bg-nature-dark w-40 font-medium after:content-['_➜']">
             SHOP NOW
           </button>
         </div>

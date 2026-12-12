@@ -41,7 +41,7 @@ const Pagination = (props) => {
             ←
           </button>
         )}
-        <div className="text-[#8bc34a]">
+        <div className="text-nature-green">
           Page {currentPage} of {pageCount}
         </div>
         {currentPage === pageCount ? (

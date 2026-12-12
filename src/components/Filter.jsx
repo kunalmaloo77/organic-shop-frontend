@@ -171,10 +171,10 @@ const Filter = ({ category }) => {
       </div>
       <div className="flex flex-col">
         <ul>
-          <li className="pl-2 text-[#8bc34a] mb-[10px]">
+          <li className="pl-2 text-nature-green mb-[10px]">
             <Link to="/product-category/grocery">Groceries</Link>
           </li>
-          <li className="pl-2 text-[#8bc34a] mb-[10px]">
+          <li className="pl-2 text-nature-green mb-[10px]">
             <Link to="/product-category/juice">Juices</Link>
           </li>
         </ul>
@@ -199,10 +199,21 @@ const Filter = ({ category }) => {
                       alt={`${product.image}`}
                       className="h-60 w-60 mb-2"
                     />
-                    <h1 className="text-[#8bc34a] cursor-pointer">
+                    <h1 className="text-nature-green cursor-pointer">
                       {product.name}
                     </h1>
-                    <p className="mb-4 font-light">₹{product.price}</p>
+                    <p className="mb-4 font-light">
+                      {product.sale && product.sale_price ? (
+                        <>
+                          <span className="text-gray-500 line-through mr-2">
+                            ₹{product.price}
+                          </span>
+                          <span>₹{product.sale_price}</span>
+                        </>
+                      ) : (
+                        <>₹{product.price}</>
+                      )}
+                    </p>
                   </a>
                 </div>
               </React.Fragment>

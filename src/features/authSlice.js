@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getAuth } from "../utils/authUtils.js";
 import instance from "../utils/axios.js";
+import { setAccessToken, clearAccessToken } from "../utils/tokenStore";
 
 export const loginUser = createAsyncThunk(
   "auth/login",
@@ -16,7 +17,7 @@ export const loginUser = createAsyncThunk(
         { withCredentials: true }
       );
       localStorage.setItem("auth", JSON.stringify(user));
-      sessionStorage.setItem("access_token", accessToken);
+      setAccessToken(accessToken);
       return user;
     } catch (error) {
       return rejectWithValue(
@@ -40,7 +41,7 @@ export const loginAdmin = createAsyncThunk(
         { withCredentials: true }
       );
       console.log("Admin login response:", user, accessToken);
-      sessionStorage.setItem("access_token", accessToken);
+      setAccessToken(accessToken);
       localStorage.setItem("auth", JSON.stringify(user));
       return user;
     } catch (error) {
@@ -57,7 +58,7 @@ export const logoutUser = createAsyncThunk(
     try {
       await instance.post("/auth/logout", {}, { withCredentials: true });
       localStorage.removeItem("auth");
-      sessionStorage.removeItem("access_token");
+      clearAccessToken();
       return null;
     } catch (error) {
       return rejectWithValue(
@@ -81,7 +82,7 @@ export const signupUser = createAsyncThunk(
         { withCredentials: true }
       );
       localStorage.setItem("auth", JSON.stringify(user));
-      sessionStorage.setItem("access_token", accessToken);
+      setAccessToken(accessToken);
       return user;
     } catch (error) {
       return rejectWithValue(

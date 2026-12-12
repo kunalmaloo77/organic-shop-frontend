@@ -35,7 +35,7 @@ function InputField({
         {label}
       </label>
       <input
-        className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-secondary-nature"
         id={id}
         type={type}
         name={name}
@@ -56,7 +56,7 @@ function AuthButton({ loading, children }) {
   return (
     <button
       disabled={loading}
-      className="bg-[#6a9739] hover:bg-[#8bc34a] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full"
+      className="bg-secondary-nature hover:bg-nature-dark text-white font-bold py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-secondary-nature w-full"
       type="submit"
     >
       {loading ? <Loader2 className="animate-spin size-5 mx-auto" /> : children}
@@ -117,7 +117,7 @@ function LoginForm({ formik, loading, message, toggleAuthView }) {
         <p className="text-sm text-gray-600">
           Don't have an account?{" "}
           <button
-            className="text-[#6a9739] font-semibold hover:underline"
+            className="text-secondary-nature font-semibold hover:underline"
             onClick={toggleAuthView}
           >
             Sign up here
@@ -212,7 +212,7 @@ function SignupForm({ formik, loading, message, toggleAuthView }) {
       <p className="text-center mt-4 text-sm text-gray-600">
         Already have an account?{" "}
         <button
-          className="text-[#6a9739] font-semibold hover:underline"
+          className="text-secondary-nature font-semibold hover:underline"
           onClick={toggleAuthView}
         >
           Login here
