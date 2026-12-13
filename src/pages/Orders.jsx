@@ -256,14 +256,14 @@ const Orders = () => {
                             </div>
                             <div className="text-right">
                               <p className="text-lg font-semibold text-gray-900">
-                                $
+                                ₹
                                 {(
                                   (item.price ?? item.productId.price) *
                                   item.quantity
                                 ).toFixed(2)}
                               </p>
                               <p className="text-sm text-gray-600">
-                                ${(item.price ?? item.productId.price).toFixed(2)}{" "}
+                                ₹{(item.price ?? item.productId.price).toFixed(2)}{" "}
                                 each
                               </p>
                             </div>

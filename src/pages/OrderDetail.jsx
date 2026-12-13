@@ -226,10 +226,10 @@ const OrderDetail = () => {
                       </td>
                       <td className="py-3 px-4 border-b">{item.quantity}</td>
                       <td className="py-3 px-4 text-right border-b">
-                        ₹{item.productId.price}.00
+                        ₹{item.price ?? item.productId.price}.00
                       </td>
                       <td className="py-3 px-4 text-right border-b">
-                        ₹{item.productId.price * item.quantity}.00
+                        ₹{(item.price ?? item.productId.price) * item.quantity}.00
                       </td>
                     </tr>
                   ))}
